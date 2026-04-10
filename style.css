@@ -1,0 +1,490 @@
+/* === CSS変数の定義 (Design Tokens) === */
+:root {
+    /* メインカラー：モダンで鮮やかなブルー */
+    --primary-color: #2563eb; 
+    --primary-hover: #1d4ed8;
+    
+    /* セクション背景色用 */
+    --dark-blue: #0f172a; /* ヘッダーやフッターに深いブルー */
+    --light-blue: #f8fafc; /* Skills等にほんのり青みがかったライトグレー */
+    --white: #ffffff;
+    
+    /* テキストカラー */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    
+    /* アニメーション用 */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === リセット & 基本設定 === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Outfit', sans-serif; /* モダンなフォント */
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+
+body {
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* === コンポーネント: ボタン === */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.39);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+.btn-large {
+    padding: 1.2rem 3.5rem;
+    font-size: 1.1rem;
+}
+
+/* === レイアウト: ヒーロー(Header) === */
+.hero {
+    min-height: 100vh;
+    /* カーテンのように揺れる明るい青の波グラデーション */
+    background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 20%, #60a5fa 40%, #2563eb 60%, #3b82f6 80%, #1d4ed8 100%);
+    background-size: 200% 100%;
+    animation: curtainWave 6s ease-in-out infinite alternate;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    text-align: left; /* 左詰めに変更 */
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 7rem; /* 文字をもっと大きく */
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards 0.2s;
+}
+
+.hero p {
+    font-size: 1.6rem; /* もっと大きく */
+    font-weight: 300;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards 0.4s;
+}
+
+.hero .btn {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards 0.6s;
+}
+
+/* スクロールダウンアイコンのアニメーション */
+.scroll-down {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 1s;
+    z-index: 1; /* コンテンツを波の上に */
+}
+
+.scroll-down a {
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: var(--transition);
+}
+
+.scroll-down a:hover {
+    color: var(--white);
+    border-color: var(--white);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.scroll-down svg {
+    animation: bounce 2s infinite;
+}
+
+/* === レイアウト: セクション全般 === */
+.section {
+    padding: 7rem 0;
+}
+
+.bg-white {
+    background-color: var(--white);
+}
+
+.bg-light-blue {
+    background-color: var(--light-blue);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.divider {
+    width: 50px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin: 0 auto 2.5rem;
+    border-radius: 2px;
+}
+
+.section-text {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+/* === レイアウト: Skills Grid === */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-top: 4rem;
+}
+
+.skill-card {
+    background: var(--white);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    border: 1px solid rgba(37, 99, 235, 0.05);
+    height: 100%;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.15);
+    border-color: rgba(37, 99, 235, 0.1);
+}
+
+.skill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background-color: var(--light-blue);
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+
+.skill-card:hover .skill-icon {
+    background-color: var(--primary-color);
+}
+
+.skill-card:hover .skill-icon svg {
+    stroke: var(--white);
+}
+
+.skill-card h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.skill-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* === レイアウト: フッター === */
+.footer {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    text-align: center;
+    padding: 5rem 0 3rem;
+}
+
+.sns-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.sns-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.sns-icon:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+/* === アニメーションキーフレーム === */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(5px);
+    }
+    60% {
+        transform: translateY(3px);
+    }
+}
+
+/* JavaScriptで発火するスクロールアニメーション(汎用) */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes curtainWave {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* === レスポンシブ対応 === */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 4.5rem; /* スマホでも大きく */
+        line-height: 1.2;
+    }
+    .hero p {
+        font-size: 1.3rem; /* スマホでも大きく */
+    }
+    .section {
+        padding: 4rem 0;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+/* === コンタクトフォーム === */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    border-radius: 8px;
+    background-color: var(--light-blue);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background-color: var(--white);
+}
+.w-100 {
+    width: 100%;
+}
+.form-message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+    color: #059669; /* 成功時の緑 */
+    background-color: #d1fae5;
+    border-radius: 8px;
+    display: none;
+}
+
+/* === ボタン/別ページ ヘッダー用 === */
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+.page-header {
+    background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 20%, #60a5fa 40%, #2563eb 60%, #3b82f6 80%, #1d4ed8 100%);
+    background-size: 200% 100%;
+    animation: curtainWave 6s ease-in-out infinite alternate;
+    color: var(--white);
+    padding: 6rem 0 3rem;
+    text-align: center;
+}
+.page-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+/* === About セクション レイアウト === */
+.text-left {
+    text-align: left !important;
+}
+
+.about-layout {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    margin-top: 2rem;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+    transition: var(--transition);
+}
+
+.profile-img:hover {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 15px 40px rgba(37, 99, 235, 0.25);
+}
+
+.about-content {
+    flex: 1.5;
+}
+
+.about-role {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.profile-stats {
+    list-style: none;
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.profile-stats li {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+}
+
+.profile-stats li strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .about-layout {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+}

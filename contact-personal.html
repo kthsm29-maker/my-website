@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact (個人) - Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="container fade-in">
+            <h1>お問い合わせ (個人のお客様)</h1>
+            <a href="index.html" class="btn btn-outline" style="margin-top: 2rem; border-color: white; color: white;">← ホームに戻る</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="section bg-white text-center">
+            <div class="container">
+                <p class="section-text fade-in" style="margin-bottom: 2rem;">
+                    個人でのお仕事のご依頼やご質問は、こちらのフォームからお願いいたします。
+                </p>
+                <form id="contact-form" class="contact-form fade-in">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="お名前" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="メールアドレス" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="5" placeholder="お問い合わせ内容" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large w-100">送信する</button>
+                    <div id="form-message" class="form-message"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Web Creator Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
